@@ -25,5 +25,20 @@ public class Noten {
         return summe / cnt;
     }
 
+    public static int[] abgerundetenNote (int [] Note) {
+        int [] abgerundeten = new int[Note.length];
+        for (int i = 0; i < Note.length; i++) {
+            int note = Note[i];
+            if (note > 38) {
+                int nachstenMultipel = ((note / 5) + 1) * 5;
+                if ( nachstenMultipel - note < 3 ) {
+                    note = nachstenMultipel;
+                }
+            }
+            abgerundeten[i] = note;
+        }
+        return abgerundeten;
+    }
+
 
 }
