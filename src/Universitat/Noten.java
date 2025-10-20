@@ -1,5 +1,4 @@
 package Universitat;
-import java.util.ArrayList;
 
 public class Noten {
 
