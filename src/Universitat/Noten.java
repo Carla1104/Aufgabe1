@@ -3,14 +3,22 @@ import java.util.ArrayList;
 
 public class Noten {
 
-    public static ArrayList<Integer> nichtAusreichenderNote(int[] Note) {
-        ArrayList<Integer> liste = new ArrayList<>();
-        for (int note : Note) {
-            if ( note < 40 ) {
-                liste.add(note);
+    public static int[] nichtAusreichenderNote(int[] Note) {
+        int count = 0;
+        for (int note : Note ){
+            if (note < 40) {
+                count++;
             }
         }
-        return liste;
+        int[] ergebnis = new int[count];
+        int index = 0;
+        for (int note : Note) {
+            if (note < 40) {
+                ergebnis[index] = note;
+                index++;
+            }
+        }
+        return ergebnis;
     }
 
     public static int durchschnitt(int[] Note) {
