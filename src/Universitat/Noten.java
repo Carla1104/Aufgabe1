@@ -1,6 +1,5 @@
 package Universitat;
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class Noten {
 
@@ -15,7 +14,6 @@ public class Noten {
     }
 
     public static int durchschnitt(int[] Note) {
-        ArrayList<Integer> liste = new ArrayList<>();
         int summe = 0;
         int cnt = 0;
         for (int note : Note) {
@@ -29,7 +27,7 @@ public class Noten {
         int [] abgerundeten = new int[Note.length];
         for (int i = 0; i < Note.length; i++) {
             int note = Note[i];
-            if (note > 38) {
+            if (note >= 38) {
                 int nachstenMultipel = ((note / 5) + 1) * 5;
                 if ( nachstenMultipel - note < 3 ) {
                     note = nachstenMultipel;
@@ -40,5 +38,15 @@ public class Noten {
         return abgerundeten;
     }
 
+    public static int maximalAbgerundeteNote(int[] Note) {
+        int[] abgerundetenNote = abgerundetenNote(Note);
+        int max = 0;
+        for (int note : abgerundetenNote) {
+            if (note > max) {
+                max = note;
+            }
+        }
+        return max;
+    }
 
 }
